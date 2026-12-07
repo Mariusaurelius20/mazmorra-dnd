@@ -1,0 +1,48 @@
+:root{
+    --tile-size: min(calc(100vw / 17), calc(100vh / 9));
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    background-color: #1e1e1e;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-container{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+#map-viewport{
+    display: grid;
+    grid-template-columns: repeat(17, var(--tile-size));
+    grid-template-rows: repeat(9, var(--tile-size));
+    background-color: #000;
+}
+
+#dialog-box{
+    width: 90%;
+    height: 100px;
+    background-color: #111;
+    color: #fff;
+    border: 3px solid #fff;
+    padding: 12px;
+    position: absolute;
+    bottom: 20px;
+    left: 5%;
+    z-index: 10;
+}
+
+.hidden{
+    display: none;
+}
