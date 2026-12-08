@@ -1,4 +1,3 @@
-import { gameState } from "./engine/state.js";
+import { renderMap } from "./ui/renderer.js";
 
-console.log("Motor v0.1 conectado");
-console.log(gameState);
+renderMap();

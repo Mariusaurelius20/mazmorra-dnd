@@ -1,0 +1,37 @@
+import { MAPS } from "../data/maps.js";
+import { gameState } from "../engine/state.js";
+
+const HALF_WIDTH = 8;
+const HALF_HEIGHT = 4;
+
+export function renderMap() {
+  const viewport = document.getElementById("map-viewport");
+  viewport.replaceChildren();
+
+  const mapData = MAPS[gameState.currentMap];
+  const layout = mapData.layout;
+
+  const startY = gameState.player.y - HALF_HEIGHT;
+  const endY = gameState.player.y + HALF_HEIGHT;
+  const startX = gameState.player.x - HALF_WIDTH;
+  const endX = gameState.player.x + HALF_WIDTH;
+
+  for (let y = startY; y <= endY; y++) {
+    for (let x = startX; x <= endX; x++) {
+      const tile = document.createElement("div");
+      tile.classList.add("tile");
+
+      if (x === gameState.player.x && y === gameState.player.y) {
+        tile.classList.add("tile-player");
+      } else if (y < 0 || y >= layout.length || x < 0 || x >= layout[0].length) {
+        tile.classList.add("tile-void");
+      } else if (layout[y][x] === "#") {
+        tile.classList.add("tile-wall");
+      } else {
+        tile.classList.add("tile-floor");
+      }
+
+      viewport.appendChild(tile);
+    }
+  }
+}
