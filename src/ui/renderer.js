@@ -3,10 +3,18 @@ import { gameState } from "../engine/state.js";
 
 const HALF_WIDTH = 8;
 const HALF_HEIGHT = 4;
+const TOTAL_TILES = 17 * 9;
+const tileElements = [];
 
 export function renderMap() {
   const viewport = document.getElementById("map-viewport");
-  viewport.replaceChildren();
+  if (tileElements.length === 0){
+    for (let i = 0; i < TOTAL_TILES; i++){
+      const tile = document.createElement("div");
+      viewport.appendChild(tile);
+      tileElements.push(tile);
+    }
+  }
 
   const mapData = MAPS[gameState.currentMap];
   const layout = mapData.layout;
@@ -16,10 +24,11 @@ export function renderMap() {
   const startX = gameState.player.x - HALF_WIDTH;
   const endX = gameState.player.x + HALF_WIDTH;
 
+  let index = 0;
   for (let y = startY; y <= endY; y++) {
     for (let x = startX; x <= endX; x++) {
-      const tile = document.createElement("div");
-      tile.classList.add("tile");
+      const tile = tileElements[index];
+      tile.className = "tile";
 
       if (x === gameState.player.x && y === gameState.player.y) {
         tile.classList.add("tile-player");
@@ -31,7 +40,7 @@ export function renderMap() {
         tile.classList.add("tile-floor");
       }
 
-      viewport.appendChild(tile);
+      index++;
     }
   }
 }
