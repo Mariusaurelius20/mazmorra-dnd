@@ -5,21 +5,34 @@ import { MAPS } from "../data/maps.js";
 
 export function setupMovement() {
     window.addEventListener("keydown", (event) => {
+
+        const layout = MAPS[gameState.currentMap].layout;
+
+        let futuraX = gameState.player.x;
+        let futuraY = gameState.player.y;
+
         if (event.key === "w" || event.key === "ArrowUp") {
-            gameState.player.y = gameState.player.y - 1;
+            futuraY = futuraY - 1;
+        } else if (event.key === "s" || event.key === "ArrowDown") {
+            futuraY = futuraY + 1;
+        } else if (event.key === "a" || event.key === "ArrowLeft") {
+            futuraX = futuraX - 1;
+        } else if (event.key === "d" || event.key === "ArrowRight") {
+            futuraX = futuraX + 1;
+        } else {
+            return;
         }
 
-        if (event.key == "s" || event.key === "ArrowDown") {
-            gameState.player.y = gameState.player.y + 1;
+        if (
+            futuraY >= 0 &&
+            futuraY < layout.length &&
+            futuraX >= 0 &&
+            futuraX < layout[0].length &&
+            layout[futuraY][futuraX] !== "#"
+        ) {
+            gameState.player.x = futuraX;
+            gameState.player.y = futuraY;
+            renderMap();
         }
-
-        if (event.key == "a" || event.key === "ArrowLeft") {
-            gameState.player.x = gameState.player.x - 1;
-        }
-
-        if (event.key == "d" || event.key === "ArrowRight") {
-            gameState.player.x = gameState.player.x + 1;
-        }
-        renderMap();
     });
 }
