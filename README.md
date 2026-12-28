@@ -1,14 +1,17 @@
-# Mazmorra D&D (Demo)
+# RPG de la Capital
 
-RPG táctico 2D en cuadrícula inspirado en *Dragones y Mazmorras*, desarrollado desde cero con HTML, CSS y JavaScript puro.
+Videojuego RPG 2D de exploración en cuadrícula y combate por turnos 3v3 desarrollado desde cero con **HTML, CSS y JavaScript puro** (sin motores externos) para aprender programación web.
 
-## Alcance de la demo (MVP v1.0)
-- **Movimiento en cuadrícula 2D** por teclado y gestión de colisiones.
-- **Recorrido de 5 salas/encuentros:** combates por turnos, trampas con tirada de dado (d20), cofres y mini-jefe final (sin descansos).
-- **Progresión ligera:** selección entre 2-3 clases base e inventario básico (arma equipada y pociones).
+## Estado actual (`v0.1.0`)
 
-## Arquitectura
-El proyecto separa los datos del juego (`src/data`) de la lógica y reglas (`src/engine`) para facilitar su futura ampliación.
+- Cuadrícula 2D (17×9) con cámara fija centrada en el jugador.
+- Movimiento por casillas con teclado (`WASD` o flechas) y colisiones contra muros y límites del mapa.
 
-## Estado
-En desarrollo — Fase 2 (Configuración inicial).
+## Controles
+
+- **Movimiento:** `W`, `A`, `S`, `D` o teclas de flecha.
+
+## Documentación del proyecto
+
+- [Hoja de ruta de versiones (`ROADMAP.md`)](./ROADMAP.md)
+- [Documento de diseño (`docs/GDD.md`)](./docs/GDD.md)

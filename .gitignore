@@ -2,3 +2,7 @@ Thumbs.db
 Desktop.ini
 *.log
 .DS_Store
+*.aseprite
+*.psd
+*.blend
+*.wav
