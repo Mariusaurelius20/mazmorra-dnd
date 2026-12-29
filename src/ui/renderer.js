@@ -29,6 +29,7 @@ export function renderMap() {
     for (let x = startX; x <= endX; x++) {
       const tile = tileElements[index];
       tile.className = "tile";
+      const isPortal = mapData.portals.some((portal) => portal.x === x && portal.y === y);
 
       if (x === gameState.player.x && y === gameState.player.y) {
         tile.classList.add("tile-player");
@@ -36,6 +37,8 @@ export function renderMap() {
         tile.classList.add("tile-void");
       } else if (layout[y][x] === "#") {
         tile.classList.add("tile-wall");
+      } else if (isPortal) {
+        tile.classList.add("tile-portal");
       } else {
         tile.classList.add("tile-floor");
       }

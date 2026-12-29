@@ -65,6 +65,10 @@ body{
     background-color: #e63946;
 }
 
+.tile-portal{
+    background-color: #facc15;
+}
+
 .hidden{
     display: none;
 }

@@ -6,7 +6,8 @@ import { MAPS } from "../data/maps.js";
 export function setupMovement() {
     window.addEventListener("keydown", (event) => {
 
-        const layout = MAPS[gameState.currentMap].layout;
+        const mapData = MAPS[gameState.currentMap];
+        const layout = mapData.layout;
 
         let futuraX = gameState.player.x;
         let futuraY = gameState.player.y;
@@ -32,6 +33,14 @@ export function setupMovement() {
         ) {
             gameState.player.x = futuraX;
             gameState.player.y = futuraY;
+            const portal = mapData.portals.find(
+                (p) => p.x === gameState.player.x && p.y === gameState.player.y
+                );
+            if (portal) {
+                gameState.currentMap = portal.targetMap;
+                gameState.player.x = portal.targetX;
+                gameState.player.y = portal.targetY;
+            }
             renderMap();
         }
     });
