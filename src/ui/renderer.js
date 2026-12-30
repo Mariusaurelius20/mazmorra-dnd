@@ -17,6 +17,8 @@ export function renderMap() {
   }
 
   const mapData = MAPS[gameState.currentMap];
+  const zoneName = document.getElementById("zone-name");
+  zoneName.textContent = mapData.name;
   const layout = mapData.layout;
 
   const startY = gameState.player.y - HALF_HEIGHT;
