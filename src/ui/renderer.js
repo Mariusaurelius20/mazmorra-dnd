@@ -35,6 +35,7 @@ export function renderMap() {
 
       if (x === gameState.player.x && y === gameState.player.y) {
         tile.classList.add("tile-player");
+        tile.classList.add("facing-" + gameState.player.facing);
       } else if (y < 0 || y >= layout.length || x < 0 || x >= layout[0].length) {
         tile.classList.add("tile-void");
       } else if (layout[y][x] === "#") {

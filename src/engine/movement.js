@@ -14,12 +14,16 @@ export function setupMovement() {
 
         if (event.key === "w" || event.key === "ArrowUp") {
             futuraY = futuraY - 1;
+            gameState.player.facing = "up";
         } else if (event.key === "s" || event.key === "ArrowDown") {
             futuraY = futuraY + 1;
+            gameState.player.facing = "down";
         } else if (event.key === "a" || event.key === "ArrowLeft") {
             futuraX = futuraX - 1;
+            gameState.player.facing = "left";
         } else if (event.key === "d" || event.key === "ArrowRight") {
             futuraX = futuraX + 1;
+            gameState.player.facing = "right";
         } else {
             return;
         }
@@ -41,7 +45,7 @@ export function setupMovement() {
                 gameState.player.x = portal.targetX;
                 gameState.player.y = portal.targetY;
             }
-            renderMap();
         }
+        renderMap();
     });
 }
