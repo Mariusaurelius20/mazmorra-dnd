@@ -69,6 +69,10 @@ body{
     background-color: #facc15;
 }
 
+.tile-npc{
+    background-color: #3b82f6;
+}
+
 .hidden{
     display: none;
 }

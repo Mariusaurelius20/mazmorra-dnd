@@ -40,12 +40,17 @@ export function setupMovement() {
             return;
         }
 
+        const hasNpc = mapData.npcs.some(
+            (npc) => npc.x === futuraX && npc.y === futuraY
+        );
+
         if (
             futuraY >= 0 &&
             futuraY < layout.length &&
             futuraX >= 0 &&
             futuraX < layout[0].length &&
-            layout[futuraY][futuraX] !== "#"
+            layout[futuraY][futuraX] !== "#" &&
+            !hasNpc
         ) {
             gameState.player.x = futuraX;
             gameState.player.y = futuraY;

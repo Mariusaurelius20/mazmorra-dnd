@@ -27,6 +27,10 @@ export const MAPS = {
       { x: 12, y: 1, targetMap: "cripta", targetX: 5, targetY: 6 },
       { x: 5, y: 5, targetMap: "casaPrueba", targetX: 4, targetY: 4 }
     ],
+
+    npcs: [
+      { x: 12, y: 7, name: "Cartel", text: "Norte: Entrada a la Cripta." }
+    ]
   },
 
   cripta: {
@@ -47,6 +51,8 @@ export const MAPS = {
     portals: [
       { x: 5, y: 7, targetMap: "pueblo", targetX: 12, targetY: 2 }
     ],
+
+    npcs:[],
   },
 
   casaPrueba: {
@@ -65,6 +71,8 @@ export const MAPS = {
     portals: [
       { x: 4, y: 5, targetMap: "pueblo", targetX: 5, targetY: 6 }
     ],
+
+    npcs:[],
   },
 
 };
