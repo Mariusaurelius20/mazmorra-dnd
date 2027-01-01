@@ -1,5 +1,6 @@
 import { MAPS } from "../data/maps.js";
 import { gameState } from "../engine/state.js";
+import { getPortalAtPlayer} from "../engine/interaction.js";
 
 const HALF_WIDTH = 8;
 const HALF_HEIGHT = 4;
@@ -48,5 +49,11 @@ export function renderMap() {
 
       index++;
     }
+  }
+  const prompt = document.getElementById("interact-prompt");
+  if (getPortalAtPlayer()){
+    prompt.classList.remove("hidden");
+  } else {
+    prompt.classList.add("hidden");
   }
 }
