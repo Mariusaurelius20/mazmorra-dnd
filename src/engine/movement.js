@@ -1,22 +1,36 @@
 import { renderMap } from "../ui/renderer.js";
 import { gameState } from "./state.js";
 import { MAPS } from "../data/maps.js";
-import { getPortalAtPlayer } from "./interaction.js";
+import { getPortalAtPlayer, getNpcInFront } from "./interaction.js";
 
 
 export function setupMovement() {
     window.addEventListener("keydown", (event) => {
         
         if (event.key === "e" || event.key === "E") {
+            if (gameState.activeDialog) {
+                gameState.activeDialog = null
+                return;
+            }
+            
             const portal = getPortalAtPlayer();
             if (portal) {
                 gameState.currentMap = portal.targetMap;
                 gameState.player.x = portal.targetX;
                 gameState.player.y = portal.targetY;
                 renderMap();
+                return;
+            }
+
+            const npc = getNpcInFront();
+            if (npc){
+                gameState.activeDialog = npc;
+                renderMap();
             }
             return;
         }
+
+        if (gameState.activeDialog) return;
 
         const mapData = MAPS[gameState.currentMap];
         const layout = mapData.layout;

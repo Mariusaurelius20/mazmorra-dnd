@@ -6,6 +6,7 @@ export const gameState = {
   player: {
     x: MAPS.pueblo.spawn.x,
     y: MAPS.pueblo.spawn.y,
-    facing: "down",
-  }
+    facing: "down", 
+  },
+  activeDialog: null,
 };

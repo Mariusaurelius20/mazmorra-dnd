@@ -1,6 +1,6 @@
 import { MAPS } from "../data/maps.js";
 import { gameState } from "../engine/state.js";
-import { getPortalAtPlayer} from "../engine/interaction.js";
+import { getPortalAtPlayer, getNpcInFront } from "../engine/interaction.js";
 
 const HALF_WIDTH = 8;
 const HALF_HEIGHT = 4;
@@ -54,7 +54,15 @@ export function renderMap() {
     }
   }
   const prompt = document.getElementById("interact-prompt");
-  if (getPortalAtPlayer()){
+  const dialogBox = document.getElementById("dialog-box");
+  if (gameState.activeDialog) {
+    dialogBox.textContent = gameState.activeDialog.name + ": " + gameState.activeDialog.text;
+    dialogBox.classList.remove("hidden");
+  } else {
+    dialogBox.classList.add("hidden");
+  }
+
+  if (getPortalAtPlayer() || getNpcInFront()){
     prompt.classList.remove("hidden");
   } else {
     prompt.classList.add("hidden");
