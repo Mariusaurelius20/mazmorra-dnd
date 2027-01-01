@@ -62,7 +62,7 @@ export function renderMap() {
     dialogBox.classList.add("hidden");
   }
 
-  if (getPortalAtPlayer() || getNpcInFront()){
+  if (!gameState.activeDialog && (getPortalAtPlayer() || getNpcInFront())){
     prompt.classList.remove("hidden");
   } else {
     prompt.classList.add("hidden");
