@@ -24,7 +24,8 @@ export const MAPS = {
     ],
 
     portals: [
-      { x: 12, y: 1, targetMap: "cripta", targetX: 5, targetY: 6 }
+      { x: 12, y: 1, targetMap: "cripta", targetX: 5, targetY: 6 },
+      { x: 5, y: 5, targetMap: "casaPrueba", targetX: 4, targetY: 4 }
     ],
   },
 
@@ -47,4 +48,23 @@ export const MAPS = {
       { x: 5, y: 7, targetMap: "pueblo", targetX: 12, targetY: 2 }
     ],
   },
+
+  casaPrueba: {
+    name: "Casa de Prueba",
+    spawn: {x: 4, y: 4},
+    layout: [
+      "#########",
+      "#.......#",
+      "#.......#",
+      "#.......#",
+      "#.......#",
+      "#.......#",
+      "#########",
+    ],
+
+    portals: [
+      { x: 4, y: 5, targetMap: "pueblo", targetX: 5, targetY: 6 }
+    ],
+  },
+
 };
