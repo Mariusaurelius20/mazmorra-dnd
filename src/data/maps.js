@@ -29,7 +29,7 @@ export const MAPS = {
     ],
 
     npcs: [
-      { x: 12, y: 7, name: "Cartel", text: "Norte: Entrada a la Cripta." }
+      { x: 12, y: 7, name: "Cartel", lines: ["Norte: Entrada a la Cripta.", "Ten cuidado: se oyen ruidos abajo."]}
     ]
   },
 

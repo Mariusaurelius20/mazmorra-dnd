@@ -120,3 +120,12 @@ body{
     font-weight: bold;
     z-index: 10;
 }
+
+#dialog-hint{
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-family: monospace;
+    font-size: 14px;
+    color: #facc15;
+}

@@ -9,4 +9,5 @@ export const gameState = {
     facing: "down", 
   },
   activeDialog: null,
+  dialogIndex: 0,
 };

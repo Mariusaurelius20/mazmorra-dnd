@@ -9,10 +9,16 @@ export function setupMovement() {
         
         if (event.key === "e" || event.key === "E") {
             if (gameState.activeDialog) {
-                gameState.activeDialog = null
+                if (gameState.dialogIndex < gameState.activeDialog.lines.length - 1) {
+                    gameState.dialogIndex++;
+                } else {
+                    gameState.activeDialog = null;
+                    gameState.dialogIndex = 0;
+                }
+                renderMap();
                 return;
             }
-            
+             
             const portal = getPortalAtPlayer();
             if (portal) {
                 gameState.currentMap = portal.targetMap;
@@ -25,6 +31,7 @@ export function setupMovement() {
             const npc = getNpcInFront();
             if (npc){
                 gameState.activeDialog = npc;
+                gameState.dialogIndex = 0;
                 renderMap();
             }
             return;

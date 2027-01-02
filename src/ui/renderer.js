@@ -54,17 +54,28 @@ export function renderMap() {
     }
   }
   const prompt = document.getElementById("interact-prompt");
-  const dialogBox = document.getElementById("dialog-box");
-  if (gameState.activeDialog) {
-    dialogBox.textContent = gameState.activeDialog.name + ": " + gameState.activeDialog.text;
-    dialogBox.classList.remove("hidden");
-  } else {
-    dialogBox.classList.add("hidden");
-  }
-
-  if (!gameState.activeDialog && (getPortalAtPlayer() || getNpcInFront())){
+  
+  if (!gameState.activeDialog && (getPortalAtPlayer() || getNpcInFront())) {
     prompt.classList.remove("hidden");
   } else {
     prompt.classList.add("hidden");
+  }
+
+  const dialogBox = document.getElementById("dialog-box");
+  const dialogText = document.getElementById("dialog-text");
+  const dialogHint = document.getElementById("dialog-hint");
+  if (gameState.activeDialog) {
+    const currentLine = gameState.activeDialog.lines[gameState.dialogIndex];
+    dialogText.textContent = gameState.activeDialog.name + ": " + currentLine;
+  
+    if (gameState.dialogIndex < gameState.activeDialog.lines.length - 1) {
+      dialogHint.textContent = "▼";
+    } else {
+      dialogHint.textContent = "";
+    }
+
+  dialogBox.classList.remove("hidden");
+  } else {
+    dialogBox.classList.add("hidden");
   }
 }
